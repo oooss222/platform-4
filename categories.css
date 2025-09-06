@@ -1,0 +1,494 @@
+/* Стили для секции категорий */
+.categories-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/* Обертка для сетки и кнопок скроллинга */
+.categories-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Стили для сетки категорий */
+#categories-grid {
+  max-width: 1280px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  gap: 15px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+#categories-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* Стили для карточек категорий */
+.category-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 12px;
+  text-align: center;
+  text-decoration: none;
+  color: #333;
+  transition: transform 0.3s ease, background-color 0.3s ease, opacity 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 130px;
+  min-width: 180px;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  opacity: 1;
+}
+
+.category-card.partially-visible {
+  opacity: 0.5;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  opacity: 1;
+}
+
+.category-icon {
+  font-size: 1.8rem;
+  color: #FF6F00;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.category-card img {
+  width: 100%;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.category-card span {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+/* Стили для кнопок скроллинга */
+.scroll-btn {
+  background-color: rgba(255, 111, 0, 0.7);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.scroll-btn:hover {
+  background-color: #e65c00;
+}
+
+.scroll-left {
+  left: -45px;
+}
+
+.scroll-right {
+  right: -45px;
+}
+
+/* Стили для сетки объявлений и подкатегорий */
+.grid:not(#categories-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
+/* Стили для карточек подкатегорий */
+.subcategory-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 12px;
+  text-align: center;
+  text-decoration: none;
+  color: #333;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 130px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.subcategory-card:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.subcategory-icon {
+  font-size: 1.8rem;
+  color: #FF6F00;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.subcategory-card img {
+  width: 100%;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.subcategory-card span {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+/* Стили для контейнера объявления */
+.listing-container {
+  max-width: 1280px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap; /* Позволяет характеристикам и описанию занимать всю ширину */
+  gap: 20px;
+}
+
+/* Основной контент объявления */
+.listing-main {
+  flex: 3;
+  min-width: 0; /* Предотвращает переполнение */
+}
+
+/* Карточка объявления */
+.listing-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.listing-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Галерея изображений */
+.listing-gallery {
+  position: relative;
+}
+
+.main-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.gallery-thumbnails {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background-color: #f8f9fa;
+  justify-content: center;
+}
+
+.gallery-thumbnails img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.gallery-thumbnails img:hover {
+  transform: scale(1.05);
+}
+
+/* Заголовок объявления */
+.listing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.listing-header h5 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.favorite-btn {
+  background: none;
+  border: none;
+  color: #FF6F00;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.favorite-btn:hover {
+  color: #e65c00;
+}
+
+.listing-body {
+  padding: 15px;
+}
+
+.listing-body .price {
+  color: #FF6F00;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.listing-body .location {
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.listing-body .badge {
+  background-color: #28a745;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+}
+
+/* Боковая панель с контактами */
+.listing-contacts {
+  flex: 1;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  min-width: 220px;
+  max-width: 300px;
+}
+
+.listing-contacts h6 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.listing-contacts ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.listing-contacts li {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.listing-contacts a {
+  color: #FF6F00;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.listing-contacts a:hover {
+  color: #e65c00;
+}
+
+.listing-contacts .contact-btn {
+  display: block;
+  background-color: #FF6F00;
+  color: #fff;
+  padding: 10px;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.listing-contacts .contact-btn:hover {
+  background-color: #e65c00;
+}
+
+/* Стили для характеристик */
+.listing-characteristics {
+  flex: 0 0 100%; /* Занимает всю ширину */
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.listing-characteristics h6 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.listing-characteristics ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.listing-characteristics li {
+  font-size: 0.95rem;
+  color: #333;
+}
+
+/* Стили для описания */
+.listing-description {
+  flex: 0 0 100%; /* Занимает всю ширину */
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.listing-description h6 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.listing-description p {
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Адаптивность */
+@media (max-width: 992px) {
+  .listing-container {
+    flex-direction: column;
+  }
+  .listing-contacts {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+  .listing-characteristics ul {
+    grid-template-columns: 1fr;
+  }
+  .main-image {
+    height: 250px;
+  }
+  .gallery-thumbnails img {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .categories-section {
+    padding: 0 10px;
+  }
+  .scroll-btn {
+    width: 28px;
+    height: 28px;
+  }
+  .scroll-left {
+    left: 5px;
+  }
+  .scroll-right {
+    right: 5px;
+  }
+  .grid:not(#categories-grid) {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+  .subcategory-card {
+    height: 110px;
+  }
+  .subcategory-card img {
+    height: 40px;
+  }
+  .main-image {
+    height: 200px;
+  }
+}
+
+@media (max-width: 576px) {
+  .categories-section {
+    padding: 0 10px;
+  }
+  .scroll-btn {
+    width: 25px;
+    height: 25px;
+  }
+  .scroll-left {
+    left: 5px;
+  }
+  .scroll-right {
+    right: 5px;
+  }
+  .grid:not(#categories-grid) {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+  .subcategory-card {
+    height: 100px;
+  }
+  .subcategory-card img {
+    height: 35px;
+  }
+  .subcategory-icon {
+    font-size: 1.6rem;
+  }
+  .subcategory-card span {
+    font-size: 0.8rem;
+  }
+  .main-image {
+    height: 180px;
+  }
+  .gallery-thumbnails img {
+    width: 40px;
+    height: 40px;
+  }
+  .listing-header h5 {
+    font-size: 1rem;
+  }
+  .listing-body .price {
+    font-size: 1rem;
+  }
+  .listing-body .location {
+    font-size: 0.85rem;
+  }
+}

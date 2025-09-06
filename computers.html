@@ -1,0 +1,57 @@
+<!-- HTML-файл для страницы категории "Компьютеры и оргтехника" -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oriyon.tj - Компьютеры и оргтехника</title>
+  <!-- Подключение Font Awesome для иконок -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="categories.css">
+</head>
+<body>
+  <!-- Шапка сайта с логотипом слева, поисковой строкой по центру и навигацией справа -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo"><img id="logo-image" src="E:/platform/Logo/Logo.png" alt="Paydo.tj Logo" class="logo-image animate-logo"></a>
+        <div class="header-center">
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Поиск по объявлениям..." class="search-input">
+            <button class="btn primary-btn" id="search-btn"><i class="fas fa-search"></i> Найти</button>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="btn primary-btn"><i class="fas fa-plus"></i> Разместить объявление</button>
+          <button class="btn secondary-btn"><i class="fas fa-sign-in-alt"></i> Войти</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Секция подкатегорий компьютеров -->
+  <section class="container">
+    <h2>Компьютеры и оргтехника</h2>
+    <div class="grid" id="subcategories-grid"></div>
+    <h2>Объявления</h2>
+    <div class="grid" id="listings-grid"></div>
+  </section>
+
+  <!-- Кнопка прокрутки наверх -->
+  <button class="scroll-to-top" id="scroll-to-top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Подключение скриптов -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Инициализация страницы категории "Компьютеры и оргтехника"
+    document.addEventListener('DOMContentLoaded', () => {
+      populateSubcategoriesGrid('computers');
+      populateListingsGrid('computers');
+      stopLogoAnimation(); // Останавливаем GIF-анимацию после одного цикла
+      handleScrollToTop();
+      handleSearch();
+    });
+  </script>
+</body>
+</html>

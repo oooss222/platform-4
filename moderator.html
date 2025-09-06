@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oriyon.tj - Панель модератора</title>
+  <!-- Подключение Font Awesome для иконок -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="categories.css">
+</head>
+<body>
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo"><img id="logo-image" src="E:/platform/Logo/Logo.png" alt="Paydo.tj Logo" class="logo-image animate-logo"></a>
+        <div class="header-center">
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Поиск по объявлениям..." class="search-input">
+            <button class="btn primary-btn" id="search-btn"><i class="fas fa-search"></i> Найти</button>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="btn secondary-btn"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основная секция панели модератора -->
+  <section class="container">
+    <h2>Панель модератора</h2>
+    <p>Модерация объявлений и контента.</p>
+    <div class="grid" id="moderator-grid">
+      <!-- Карточка модерации объявлений -->
+      <div class="category-card">
+        <i class="fas fa-check-circle category-icon"></i>
+        <span>Модерация объявлений</span>
+        <button class="btn primary-btn">Одобрить/Отклонить</button>
+      </div>
+      <!-- Карточка жалоб пользователей -->
+      <div class="category-card">
+        <i class="fas fa-exclamation-triangle category-icon"></i>
+        <span>Обработка жалоб</span>
+        <button class="btn primary-btn">Просмотреть/Решить</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Кнопка прокрутки наверх -->
+  <button class="scroll-to-top" id="scroll-to-top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Подключение скриптов -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      stopLogoAnimation();
+      handleScrollToTop();
+      handleSearch();
+      // Здесь можно добавить динамику для модератора, если нужно
+    });
+  </script>
+</body>
+</html>

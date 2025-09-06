@@ -1,0 +1,228 @@
+/* Общие стили для приложения */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #FFFDD0;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* Контейнер для центрирования контента */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box; /* Убедимся, что padding учтён в ширине */
+}
+
+/* Стили для заголовка */
+.header {
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Корректировка шапки для большего логотипа */
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0; 
+}
+
+/* Стили для центрального контейнера с поисковой строкой */
+.header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* Стили для логотипа */
+.logo-image {
+  height: 120px; 
+  width: auto;
+  transition: transform 0.3s ease; 
+}
+
+/* Стили для навигации */
+.nav {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+/* Стили для кнопок */
+.btn {
+  padding: 10px 20px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.primary-btn {
+  background-color: #FF6F00;
+  color: #fff;
+  border: none;
+}
+
+.primary-btn:hover {
+  background-color: #e65c00;
+}
+
+.secondary-btn {
+  background-color: #fff;
+  border: 1px solid #6c757d;
+  border-radius: 20px;
+  color: #6c757d;
+}
+
+.secondary-btn:hover {
+  background-color: #f8f9fa;
+}
+
+/* Стили для поисковой панели */
+.search-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  max-width: 700px;
+}
+
+/* Стили для поля ввода */
+.search-input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #FF6F00;
+}
+
+/* Стили для кнопки прокрутки наверх */
+.scroll-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: rgba(255, 111, 0, 0.7);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.scroll-to-top:hover {
+  background-color: #e65c00;
+}
+
+/* Стили для рекламного баннера */
+.ad-placeholder {
+  background-color: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #6c757d;
+  font-size: 1rem;
+  text-align: center;
+  margin-top: 20px;
+  height: 140px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Для форм аутентификации в login.html */
+.auth-forms {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.auth-forms form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-forms input {
+  padding: 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+/* Для profile.html */
+.profile-info, .profile-section {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Адаптивность */
+@media (max-width: 992px) {
+  .search-bar {
+    max-width: 500px;
+  }
+  .ad-placeholder {
+    height: 105px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    padding: 10px 0;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .logo-image {
+    height: 100px;
+  }
+  .search-bar {
+    max-width: 100%;
+  }
+  .nav {
+    justify-content: center;
+  }
+  .ad-placeholder {
+    height: 84px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .search-input {
+    font-size: 0.9rem;
+  }
+  .btn {
+    padding: 8px 16px;
+  }
+  .ad-placeholder {
+    height: 70px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .logo-image {
+    height: 80px;
+  }
+}

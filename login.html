@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paydo.tj - Вход и регистрация</title>
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo"><img id="logo-image" src="Logo/Logo.png" alt="Oriyon.tj Logo" class="logo-image"></a>
+        <div class="header-center">
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Поиск по объявлениям..." class="search-input">
+            <button class="btn primary-btn" id="search-btn"><i class="fas fa-search"></i> Найти</button>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="btn primary-btn"><i class="fas fa-plus"></i> Разместить объявление</button>
+          <button class="btn secondary-btn active" disabled><i class="fas fa-sign-in-alt"></i> Войти</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="container login-section">
+    <div class="auth-container">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Вход</button>
+        <button class="auth-tab" data-tab="register">Регистрация</button>
+      </div>
+      <div class="auth-form active" id="login-form">
+        <h2>Вход</h2>
+        <form id="login-form-element">
+          <div class="form-group">
+            <label for="login-email"><i class="fas fa-envelope"></i> Email</label>
+            <input type="email" id="login-email" placeholder="Введите email" required aria-label="Email для входа">
+            <span class="error-message" id="login-email-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="login-password"><i class="fas fa-lock"></i> Пароль</label>
+            <input type="password" id="login-password" placeholder="Введите пароль" required aria-label="Пароль для входа">
+            <span class="error-message" id="login-password-error"></span>
+          </div>
+          <button type="submit" class="btn primary-btn">Войти</button>
+        </form>
+        <p class="auth-link"><a href="#">Забыли пароль?</a></p>
+      </div>
+      <div class="auth-form" id="register-form">
+        <h2>Регистрация</h2>
+        <form id="register-form-element">
+          <div class="form-group">
+            <label for="register-name"><i class="fas fa-user"></i> Имя</label>
+            <input type="text" id="register-name" placeholder="Введите ваше имя" required aria-label="Имя для регистрации">
+            <span class="error-message" id="register-name-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="register-email"><i class="fas fa-envelope"></i> Email</label>
+            <input type="email" id="register-email" placeholder="Введите email" required aria-label="Email для регистрации">
+            <span class="error-message" id="register-email-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="register-password"><i class="fas fa-lock"></i> Пароль</label>
+            <input type="password" id="register-password" placeholder="Введите пароль" required aria-label="Пароль для регистрации">
+            <span class="error-message" id="register-password-error"></span>
+          </div>
+          <button type="submit" class="btn primary-btn">Зарегистрироваться</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <button class="scroll-to-top" id="scroll-to-top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Личный кабинет на Oriyon.tj: управляйте своими объявлениями, избранным и настройками профиля">
+  <title>Paydo.tj - Личный кабинет</title>
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo"><img id="logo-image" src="Logo/Logo.png" alt="Oriyon.tj Logo" class="logo-image"></a>
+        <div class="header-center">
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Поиск по объявлениям..." class="search-input">
+            <button class="btn primary-btn" id="search-btn"><i class="fas fa-search"></i> Найти</button>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="btn primary-btn"><i class="fas fa-plus"></i> Разместить объявление</button>
+          <button class="btn secondary-btn active" disabled><i class="fas fa-user"></i> Профиль</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="container profile-section">
+    <div class="profile-container">
+      <div class="profile-header">
+        <img src="images/placeholder.jpg" alt="Аватар пользователя" class="profile-avatar">
+        <div class="profile-info">
+          <h2 id="profile-name">Имя пользователя</h2>
+          <p id="profile-email">email@example.com</p>
+        </div>
+      </div>
+      <div class="profile-tabs">
+        <button class="profile-tab active" data-tab="my-listings">Мои объявления</button>
+        <button class="profile-tab" data-tab="favorites">Избранное</button>
+        <button class="profile-tab" data-tab="settings">Настройки</button>
+      </div>
+      <div class="profile-content active" id="my-listings">
+        <h3>Мои объявления</h3>
+        <div class="grid" id="my-listings-grid"></div>
+      </div>
+      <div class="profile-content" id="favorites">
+        <h3>Избранное</h3>
+        <div class="grid" id="favorites-grid"></div>
+      </div>
+      <div class="profile-content" id="settings">
+        <h3>Настройки профиля</h3>
+        <form id="profile-settings-form">
+          <div class="form-group">
+            <label for="profile-settings-name"><i class="fas fa-user"></i> Имя</label>
+            <input type="text" id="profile-settings-name" placeholder="Введите ваше имя" required aria-label="Имя для профиля">
+            <span class="error-message" id="profile-settings-name-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="profile-settings-email"><i class="fas fa-envelope"></i> Email</label>
+            <input type="email" id="profile-settings-email" placeholder="Введите email" required aria-label="Email для профиля">
+            <span class="error-message" id="profile-settings-email-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="profile-settings-password"><i class="fas fa-lock"></i> Новый пароль (оставьте пустым, если не хотите менять)</label>
+            <input type="password" id="profile-settings-password" placeholder="Введите новый пароль" aria-label="Новый пароль для профиля">
+            <span class="error-message" id="profile-settings-password-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="profile-settings-avatar"><i class="fas fa-image"></i> Аватар</label>
+            <input type="file" id="profile-settings-avatar" accept="image/*" aria-label="Загрузить аватар">
+            <span class="error-message" id="profile-settings-avatar-error"></span>
+          </div>
+          <button type="submit" class="btn primary-btn">Сохранить изменения</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <button class="scroll-to-top" id="scroll-to-top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>

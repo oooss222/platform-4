@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oriyon.tj - Сравнение объявлений</title>
+  <!-- Подключение Font Awesome -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="categories.css">
+</head>
+<body>
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo"><img id="logo-image" src="E:/platform/Logo/Logo.png" alt="Paydo.tj Logo" class="logo-image animate-logo"></a>
+        <div class="header-center">
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Поиск по объявлениям..." class="search-input">
+            <button class="btn primary-btn" id="search-btn"><i class="fas fa-search"></i> Найти</button>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="btn primary-btn"><i class="fas fa-plus"></i> Разместить объявление</button>
+          <button class="btn secondary-btn"><i class="fas fa-sign-in-alt"></i> Войти</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Секция сравнения -->
+  <section class="container">
+    <h2>Сравнение объявлений</h2>
+    <div class="grid" id="compare-grid"></div>
+  </section>
+
+  <!-- Кнопка прокрутки наверх -->
+  <button class="scroll-to-top" id="scroll-to-top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Подключение скриптов -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Инициализация страницы сравнения
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('compare-grid');
+      const compareList = JSON.parse(localStorage.getItem('compareList') || '[]');
+      grid.innerHTML = compareList.length > 0 ? compareList.map(item => `
+        <div class="listing-card">
+          <div class="listing-image">
+            <img src="${item.image || 'E:/platform/images/placeholder.jpg'}" alt="${item.title}">
+          </div>
+          <div class="listing-body">
+            <h5>${item.title}</h5>
+            <p class="price">${item.price}</p>
+            <p class="location">${item.location}</p>
+            ${item.isNew ? '<span class="badge">Новое</span>' : ''}
+            <p class="text-muted">${item.description}</p>
+            <button class="btn secondary-btn remove-compare" data-id="${item.id}">Убрать из сравнения</button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-muted">Нет объявлений для сравнения.</p>';
+
+      // Обработчик удаления из сравнения
+      document.querySelectorAll('.remove-compare').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.dataset.id);
+          let compareList = JSON.parse(localStorage.getItem('compareList') || '[]');
+          compareList = compareList.filter(item => item.id !== id);
+          localStorage.setItem('compareList', JSON.stringify(compareList));
+          location.reload();
+        });
+      });
+
+      stopLogoAnimation();
+      handleScrollToTop();
+      handleSearch();
+    });
+  </script>
+</body>
+</html>

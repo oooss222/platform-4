@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oriyon.tj - Бытовая техника и электроника</title>
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="categories.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo"><img id="logo-image" src="Logo/" alt="Oriyon.tj Logo" class="logo-image"></a>
+        <div class="header-center">
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Поиск по объявлениям..." class="search-input">
+            <button class="btn primary-btn" id="search-btn"><i class="fas fa-search"></i> Найти</button>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="btn primary-btn"><i class="fas fa-plus"></i> Разместить объявление</button>
+          <button class="btn secondary-btn" onclick="window.location.href='login.html'"><i class="fas fa-sign-in-alt"></i> Войти</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="container">
+    <h2>Бытовая техника и электроника</h2>
+    <div class="grid" id="subcategories-grid"></div>
+    <h2>Объявления</h2>
+    <div class="grid" id="listings-grid"></div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      populateSubcategoriesGrid('electronics');
+      populateListingsGrid('electronics');
+      handleScrollToTop();
+      handleSearch();
+    });
+  </script>
+</body>
+</html>

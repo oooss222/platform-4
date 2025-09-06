@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oriyon.tj - Панель админа</title>
+  <!-- Подключение Font Awesome для иконок -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="categories.css">
+</head>
+<body>
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo"><img id="logo-image" src="E:/platform/Logo/Logo.png" alt="Paydo.tj Logo" class="logo-image animate-logo"></a>
+        <div class="header-center">
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Поиск по объявлениям..." class="search-input">
+            <button class="btn primary-btn" id="search-btn"><i class="fas fa-search"></i> Найти</button>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="btn secondary-btn"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основная секция панели админа -->
+  <section class="container">
+    <h2>Панель админа</h2>
+    <p>Управление объявлениями и пользователями.</p>
+    <div class="grid" id="admin-grid">
+      <!-- Карточка управления объявлениями -->
+      <div class="category-card">
+        <i class="fas fa-list category-icon"></i>
+        <span>Управление объявлениями</span>
+        <button class="btn primary-btn">Просмотреть/Удалить</button>
+      </div>
+      <!-- Карточка управления категориями -->
+      <div class="category-card">
+        <i class="fas fa-folder category-icon"></i>
+        <span>Управление категориями</span>
+        <button class="btn primary-btn">Добавить/Изменить</button>
+      </div>
+      <!-- Карточка управления пользователями -->
+      <div class="category-card">
+        <i class="fas fa-users category-icon"></i>
+        <span>Управление пользователями</span>
+        <button class="btn primary-btn">Блокировать/Удалить</button>
+      </div>
+      <!-- Карточка статистики -->
+      <div class="category-card">
+        <i class="fas fa-chart-bar category-icon"></i>
+        <span>Статистика сайта</span>
+        <button class="btn primary-btn">Просмотреть</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Кнопка прокрутки наверх -->
+  <button class="scroll-to-top" id="scroll-to-top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Подключение скриптов -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      stopLogoAnimation();
+      handleScrollToTop();
+      handleSearch();
+      // Здесь можно добавить динамику для админа, если нужно
+    });
+  </script>
+</body>
+</html>
